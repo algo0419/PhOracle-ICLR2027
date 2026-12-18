@@ -1,0 +1,300 @@
+{
+  "paths": {
+    "dataset": "data/gbsbench",
+    "ood": "data/ood",
+    "sources": "data/sources",
+    "material_dispersion": "data/material_dispersion/dispersion.npz"
+  },
+  "model": {
+    "controller_ffn": 1280,
+    "controller_heads": 8,
+    "controller_layers": 3,
+    "controller_width": 320,
+    "depth_readout_mode": "mixture",
+    "dropout": 0.05,
+    "epsilon": 1e-08,
+    "identity_product_anchor": true,
+    "initial_update_ratio": 0.03,
+    "maximum_update_ratio": 0.2,
+    "modes_per_rail": 4,
+    "operator_channels": 5,
+    "product_channels": 4,
+    "product_readout_mode": "normalized",
+    "query_chunk_size": 96,
+    "rail_count": 9,
+    "readout_hidden": 768,
+    "recurrence_query_conditioning": true,
+    "recurrence_steps": 5,
+    "recurrent_gradient_checkpointing": false,
+    "separate_query_encoders": true,
+    "state_hidden": 640,
+    "use_product_readout": true
+  },
+  "training": {
+    "learning_rate": 0.00045,
+    "betas": [
+      0.9,
+      0.999
+    ],
+    "epsilon": 1e-08,
+    "weight_decay": 0.0001,
+    "max_optimizer_steps": 75000,
+    "warmup_optimizer_steps": 3750,
+    "minimum_learning_rate_ratio": 0.02,
+    "circuit_batch_size": 32,
+    "circuit_microbatch_size": 4,
+    "gradient_clip_norm": 1.0,
+    "validation_interval_steps": 500,
+    "validation_circuit_batch_size": 8,
+    "seed": 2026081403,
+    "amp_bfloat16": true,
+    "shape_weight": 0.1
+  },
+  "baselines": {
+    "query_only": {
+      "model": {
+        "kind": "query_only",
+        "architecture_version": 1,
+        "rail_count": 9,
+        "modes_per_rail": 4,
+        "max_total_photons": 12,
+        "token_dim": 64,
+        "block_hidden": 256,
+        "circuit_hidden": 512,
+        "count_embedding_dim": 64,
+        "query_rail_width": 64,
+        "query_hidden": 640,
+        "query_width": 384,
+        "dropout": 0.05,
+        "query_chunk_size": 96
+      },
+      "learning_rate": 0.0006,
+      "shape_weight": 0.25
+    },
+    "additive": {
+      "model": {
+        "kind": "additive_circuit_query",
+        "architecture_version": 1,
+        "rail_count": 9,
+        "modes_per_rail": 4,
+        "max_total_photons": 12,
+        "token_dim": 64,
+        "block_hidden": 256,
+        "circuit_hidden": 512,
+        "count_embedding_dim": 64,
+        "query_rail_width": 64,
+        "query_hidden": 640,
+        "query_width": 384,
+        "dropout": 0.05,
+        "query_chunk_size": 96
+      },
+      "learning_rate": 0.0006,
+      "shape_weight": 0.25
+    },
+    "resmlp": {
+      "model": {
+        "kind": "flat_resmlp_v1",
+        "architecture_version": 1,
+        "rail_count": 9,
+        "modes_per_rail": 4,
+        "max_total_photons": 12,
+        "circuit_width": 400,
+        "residual_hidden": 800,
+        "residual_blocks": 3,
+        "film_hidden": 96,
+        "scale_hidden": 32,
+        "count_embedding_dim": 64,
+        "query_rail_width": 64,
+        "query_hidden": 640,
+        "query_width": 384,
+        "readout_hidden": 512,
+        "dropout": 0.05,
+        "query_chunk_size": 96,
+        "epsilon": 1e-08
+      },
+      "learning_rate": 0.00045,
+      "shape_weight": 0.25
+    },
+    "cnn": {
+      "model": {
+        "kind": "query_spatial_cnn_v2",
+        "architecture_version": 2,
+        "rail_count": 9,
+        "modes_per_rail": 4,
+        "max_total_photons": 12,
+        "channels": [
+          48,
+          96,
+          192,
+          256
+        ],
+        "circuit_width": 512,
+        "count_embedding_dim": 64,
+        "query_rail_width": 64,
+        "query_hidden": 640,
+        "query_width": 384,
+        "fusion_hidden": 960,
+        "fusion_bottleneck": 384,
+        "dropout": 0.05,
+        "query_chunk_size": 96,
+        "spatial_blocks": 2
+      },
+      "learning_rate": 0.0006,
+      "shape_weight": 0.1
+    },
+    "block_transformer": {
+      "model": {
+        "kind": "amplitude_block_transformer_v2",
+        "architecture_version": 2,
+        "rail_count": 9,
+        "modes_per_rail": 4,
+        "max_total_photons": 12,
+        "width": 320,
+        "heads": 8,
+        "circuit_layers": 2,
+        "cross_layers": 2,
+        "ffn_width": 1280,
+        "count_embedding_dim": 64,
+        "query_rail_width": 64,
+        "query_hidden": 608,
+        "dropout": 0.05,
+        "query_chunk_size": 96,
+        "amplitude_hidden": 16,
+        "epsilon": 1e-08
+      },
+      "learning_rate": 0.0006,
+      "shape_weight": 0.25
+    }
+  },
+  "source": {
+    "energies_pj": [
+      0.001,
+      0.01,
+      0.1,
+      0.3,
+      0.5,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "width_um": 1.1848,
+    "length_mm": 5.0,
+    "pump_sigma_omega": 8500000000000.0,
+    "pump_chirp": 0.0,
+    "optimize_poling": true,
+    "frequency_span_nm": 100.0,
+    "frequency_bins": 401,
+    "propagation_cells": 500,
+    "z_samples": 1001,
+    "gamma_main": 100.0,
+    "energy_batch_size": 3
+  },
+  "dataset": {
+    "query_seed": 2026082901,
+    "pattern_ood_fraction": 0.2,
+    "splits": {
+      "train": {
+        "circuits_per_energy": 216,
+        "seed_base": 2026082900000
+      },
+      "validation": {
+        "circuits_per_energy": 32,
+        "seed_base": 2026083900000
+      },
+      "fresh_test": {
+        "circuits_per_energy": 32,
+        "seed_base": 2026084900000
+      }
+    },
+    "circuits_per_shard": 1800,
+    "batch_roots": 64
+  },
+  "ood": {
+    "source_circuits_per_energy": 32,
+    "signature_fraction": 0.2,
+    "signature_seed": 2026111001,
+    "temporal": {
+      "delay_fs": [
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120,
+        140,
+        160,
+        180,
+        200,
+        220,
+        240,
+        260,
+        280,
+        300
+      ],
+      "signal_delay_multipliers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "minimum_active_sources": 2
+    }
+  },
+  "optimization": {
+    "search": {
+      "iterations": 500,
+      "learning_rate": 0.02,
+      "gradient_clip_norm": 5.0,
+      "initial_parameter_scale": 0.25,
+      "use_one_cycle_lr": true,
+      "early_stopping_patience_steps": 20,
+      "early_stopping_min_delta": 3e-05,
+      "early_stopping_min_steps": 150
+    },
+    "refinement": {
+      "iterations": 120,
+      "learning_rate": 0.01,
+      "gradient_clip_norm": 5.0,
+      "initial_parameter_scale": 0.0,
+      "use_one_cycle_lr": true,
+      "early_stopping_patience_steps": 10,
+      "early_stopping_min_delta": 3e-05,
+      "early_stopping_min_steps": 30
+    },
+    "seeds": [
+      2026081431,
+      2026081432,
+      2026081433
+    ],
+    "multipair_seeds": [
+      2026081701,
+      2026081702,
+      2026081703
+    ],
+    "qst": {
+      "setting_count": 32,
+      "analyzer_seed": 2026081417,
+      "probability_floor": 1e-30,
+      "bures_epsilon": 1e-07
+    },
+    "batch_roots": 512
+  }
+}
