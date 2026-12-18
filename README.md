@@ -1,9 +1,20 @@
 # PhOracle
 
-Code and data for *Learning Gaussian Boson Sampling for Integrated Quantum Photonics*.
+Official code and data for **[Learning Gaussian Boson Sampling for Integrated Quantum Photonics](https://openreview.net/forum?id=MfUUE2aJTB)** (ICLR 2027).
 
-The repository includes GBSBench and its generation code, PhOracle and five
-baselines, model training, and Bell-state circuit optimization.
+Junhyung Cho\*, Seungju Back\*, Seongjin Jeon, Youngbin Kim, Joaquin Matres, Changhun Oh, Inyong Koo, and Young-Ik Sohn<br>
+\* Equal contribution
+
+[Paper](https://openreview.net/forum?id=MfUUE2aJTB) · [GBSBench](#data) · [Training](#training-and-evaluation) · [Circuit design](#circuit-optimization) · [Citation](#citation)
+
+PhOracle predicts the probability of a chosen photon-count pattern in Gaussian
+boson sampling (GBS). It learns from multimode optical simulations to predict
+probabilities for new circuits and detection patterns. In our benchmarks,
+PhOracle evaluated probabilities up to **79.8× faster** than the reference solver.
+We use the same model to design circuits that generate entangled photon pairs.
+
+This repository includes **GBSBench**, the data generation pipeline, PhOracle,
+five baselines, and the code for Bell-state circuit design.
 
 ## Installation
 
@@ -188,3 +199,18 @@ python -m phoracle discover --task single_pair --method reference --output runs/
 `--energies` and `--seeds` select particular search conditions. Search and final
 refinement settings are in `config.json`. New circuit files and search records
 are written to `--output`.
+
+## Citation
+
+If you use PhOracle or GBSBench in your research, please cite:
+
+```bibtex
+@inproceedings{cho2027phoracle,
+  title     = {Learning Gaussian Boson Sampling for Integrated Quantum Photonics},
+  author    = {Cho, Junhyung and Back, Seungju and Jeon, Seongjin and Kim, Youngbin
+               and Matres, Joaquin and Oh, Changhun and Koo, Inyong and Sohn, Young-Ik},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=MfUUE2aJTB}
+}
+```
