@@ -13,6 +13,8 @@ probabilities for new circuits and detection patterns. In our benchmarks,
 PhOracle evaluated probabilities up to **79.8× faster** than the reference solver.
 We use the same model to design circuits that generate entangled photon pairs.
 
+![Figure 1. Gaussian boson sampling and PhOracle's use of GBSBench to learn photon-count probabilities for new circuits and detection patterns.](assets/phoracle-overview.png)
+
 This repository includes **GBSBench**, the data generation pipeline, PhOracle,
 five baselines, and the code for Bell-state circuit design.
 
