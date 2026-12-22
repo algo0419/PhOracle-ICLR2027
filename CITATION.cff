@@ -1,5 +1,8 @@
 cff-version: 1.2.0
-message: "If you use PhOracle or GBSBench, please cite the paper below."
+message: >-
+  If you use PhOracle or GBSBench in your research, please cite our ICLR 2027 paper,
+  "Learning Gaussian Boson Sampling for Integrated Quantum Photonics":
+  https://openreview.net/forum?id=MfUUE2aJTB
 title: "PhOracle: Learning Gaussian Boson Sampling for Integrated Quantum Photonics"
 type: software
 version: "1.0.0"
