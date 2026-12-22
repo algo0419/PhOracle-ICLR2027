@@ -202,6 +202,12 @@ python -m phoracle discover --task single_pair --method reference --output runs/
 refinement settings are in `config.json`. New circuit files and search records
 are written to `--output`.
 
+## License
+
+The source code is licensed under the [MIT License](LICENSE).
+GBSBench and all other datasets in [`data/`](data/) are licensed under
+[CC BY 4.0](data/LICENSE).
+
 ## Citation
 
 If you use PhOracle or GBSBench in your research, please cite:

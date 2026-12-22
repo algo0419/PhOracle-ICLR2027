@@ -2,6 +2,11 @@ cff-version: 1.2.0
 message: "If you use PhOracle or GBSBench, please cite the paper below."
 title: "PhOracle: Learning Gaussian Boson Sampling for Integrated Quantum Photonics"
 type: software
+license: MIT
+abstract: >-
+  PhOracle predicts photon-count probabilities for Gaussian boson sampling.
+  The software is licensed under MIT. GBSBench and the other datasets in
+  data/ are licensed under CC BY 4.0.
 repository-code: "https://github.com/algo0419/PhOracle-ICLR2027"
 authors:
   - family-names: "Cho"
