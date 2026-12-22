@@ -1,5 +1,7 @@
 # PhOracle
 
+[![DOI: 10.5281/zenodo.25514835](https://zenodo.org/badge/DOI/10.5281/zenodo.25514835.svg)](https://doi.org/10.5281/zenodo.25514835)
+
 Official code and data for **[Learning Gaussian Boson Sampling for Integrated Quantum Photonics](https://openreview.net/forum?id=MfUUE2aJTB)** (ICLR 2027).
 
 Junhyung Cho\*, Seungju Back\*, Seongjin Jeon, Youngbin Kim, Joaquin Matres, Changhun Oh, Inyong Koo, and Young-Ik Sohn<br>
